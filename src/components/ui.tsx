@@ -4,15 +4,15 @@ import { cn } from '@/lib/cn'
 
 /* Small set of primitives in the shadcn/ui style (class-based variants, composable, no runtime CSS). */
 const btn = {
-  base: 'inline-flex items-center justify-center gap-2 rounded-full font-medium transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap',
+  base: 'btn inline-flex items-center justify-center gap-2 rounded-full font-medium disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap',
   variant: {
-    primary: 'bg-accent text-on-accent hover:bg-accent-deep shadow-sm',
+    primary: 'btn-primary bg-ink text-paper hover:bg-accent-deep',
     soft: 'bg-accent-soft text-accent-deep hover:bg-accent/15',
-    outline: 'border border-line bg-raised text-ink hover:border-accent/50',
-    ghost: 'text-ink/70 hover:bg-wash hover:text-ink',
+    outline: 'border border-line bg-raised text-ink hover:border-ink/30 shadow-[0_1px_2px_rgb(16_19_20/0.04)]',
+    ghost: 'text-ink/70 hover:bg-ink/5 hover:text-ink',
     danger: 'border border-bad/30 bg-raised text-bad hover:bg-bad-soft',
   },
-  size: { sm: 'h-8 px-3 text-[13px]', md: 'h-10 px-4 text-sm', lg: 'h-12 px-6 text-[15px]' },
+  size: { sm: 'h-9 px-4 text-[13px]', md: 'h-11 px-5 text-sm', lg: 'h-14 px-7 text-[15px]' },
 }
 export type BtnProps = { variant?: keyof typeof btn.variant; size?: keyof typeof btn.size }
 export const buttonClass = ({ variant = 'primary', size = 'md' }: BtnProps = {}, extra?: string) => cn(btn.base, btn.variant[variant], btn.size[size], extra)
@@ -24,13 +24,13 @@ export function LinkButton({ variant, size, className, ...p }: ComponentProps<ty
 }
 
 export function Card({ className, ...p }: ComponentProps<'section'>) {
-  return <section className={cn('min-w-0 rounded-[var(--radius-card)] border border-line/80 bg-card p-5 shadow-[var(--shadow-card)] sm:p-6', className)} {...p} />
+  return <section className={cn('card min-w-0 rounded-[var(--radius-card)] border border-line/60 bg-card p-6 shadow-[var(--shadow-card)] sm:p-7', className)} {...p} />
 }
 export function CardTitle({ children, hint, action, className }: { children: ReactNode; hint?: ReactNode; action?: ReactNode; className?: string }) {
   return (
-    <div className={cn('mb-4 flex items-start justify-between gap-3', className)}>
+    <div className={cn('mb-5 flex items-start justify-between gap-3', className)}>
       <div>
-        <h3 className="text-[15px] font-semibold tracking-tight">{children}</h3>
+        <h3 className="font-display text-[21px] leading-tight tracking-[-0.02em]">{children}</h3>
         {hint && <p className="mt-0.5 text-[13px] text-muted">{hint}</p>}
       </div>
       {action}
@@ -61,8 +61,8 @@ export function Field({ label, hint, children, className }: { label: string; hin
 export function Stat({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: 'good' | 'bad' | 'warn' }) {
   return (
     <div>
-      <div className="text-xs font-medium uppercase tracking-wide text-muted">{label}</div>
-      <div className={cn('num mt-1 font-display text-[26px] leading-tight', tone === 'bad' && 'text-bad', tone === 'good' && 'text-good', tone === 'warn' && 'text-warn')}>{value}</div>
+      <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{label}</div>
+      <div className={cn('num mt-2 font-display text-[34px] leading-none tracking-[-0.03em]', tone === 'bad' && 'text-bad', tone === 'good' && 'text-good', tone === 'warn' && 'text-warn')}>{value}</div>
       {sub && <div className="mt-0.5 text-[13px] text-muted">{sub}</div>}
     </div>
   )
@@ -86,18 +86,18 @@ export function Bar({ label, pct, value, strong }: { label: string; pct: number;
 }
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-line bg-raised/60 px-5 py-8 text-center">
-      <p className="font-medium">{title}</p>
+    <div className="rounded-[var(--radius-card)] border border-dashed border-ink/15 bg-raised/60 px-6 py-12 text-center">
+      <p className="font-display text-2xl tracking-tight">{title}</p>
       {children && <div className="mx-auto mt-1 max-w-md text-sm text-muted">{children}</div>}
     </div>
   )
 }
 export function PageHeader({ title, lead, action }: { title: string; lead?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
       <div className="max-w-2xl">
-        <h1 className="text-[28px] leading-tight sm:text-[32px]">{title}</h1>
-        {lead && <p className="mt-1.5 text-muted">{lead}</p>}
+        <h1 className="text-[40px] leading-[1] sm:text-[56px]">{title}</h1>
+        {lead && <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">{lead}</p>}
       </div>
       {action}
     </div>

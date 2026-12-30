@@ -36,9 +36,16 @@ export function Motion() {
         el.style.setProperty('--my', `${e.clientY - r.top}px`)
       })
     }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
+    const watch = () => document.querySelectorAll('[data-reveal]:not(.in)').forEach((el) => io.observe(el))
+    watch()
+    const mo = new MutationObserver(watch)
+    mo.observe(document.body, { childList: true, subtree: true })
     document.addEventListener('pointerdown', onDown, { passive: true })
     document.addEventListener('pointermove', onMove, { passive: true })
-    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('pointermove', onMove) }
+    return () => { io.disconnect(); mo.disconnect(); document.removeEventListener('pointerdown', onDown); document.removeEventListener('pointermove', onMove) }
   }, [])
   return <Suspense fallback={null}><RouteProgress /></Suspense>
 }
