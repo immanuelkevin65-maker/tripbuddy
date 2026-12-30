@@ -124,6 +124,8 @@ details[open] > :not(summary) { animation: pop .4s var(--ease-out) both; transfo
 @keyframes word { from { opacity: 0; transform: translateY(0.6em) rotate(2deg); filter: blur(10px); } }
 @keyframes reveal-photo { from { clip-path: inset(12% 8% 12% 8% round 48px); transform: scale(1.08); } to { clip-path: inset(0 0 0 0 round 0px); transform: scale(1); } }
 
+.grow-x { transform-origin: left; animation: grow-x 1.1s var(--ease-out) both .15s; }
+@keyframes grow-x { from { transform: scaleX(0); } }
 .fade-in { animation: fade .6s var(--ease-out) both; }
 .rise { animation: rise .9s var(--ease-out) both; }
 .word { display: inline-block; animation: word 1s var(--ease-out) both; }

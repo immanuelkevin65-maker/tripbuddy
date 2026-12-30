@@ -1,18 +1,17 @@
-import { currentProfile, requireUser } from '@/lib/auth'
-import { TopBar } from '@/components/brand'
-import { Card, PageHeader } from '@/components/ui'
+import { requireUser } from '@/lib/auth'
+import { SplitShell } from '@/components/split-shell'
+import { Card } from '@/components/ui'
 import { CreateTripWizard } from '@/components/wizard'
 import { createTripAction } from '@/app/actions'
 
 export default async function NewTrip() {
   await requireUser('/trips/new')
   return (
-    <>
-      <TopBar profile={await currentProfile()} />
-      <main className="mx-auto max-w-2xl px-5 py-10">
-        <PageHeader title="Start a trip" lead="Four short steps. You become the organiser; everything can be changed later." />
-        <Card><CreateTripWizard action={createTripAction} /></Card>
-      </main>
-    </>
+    <SplitShell theme="beach" logoHref="/trips" quote={<>Somewhere out there, a <em>great</em> weekend is waiting.</>} caption="You become the organiser. Everything can be changed later.">
+      <p className="eyebrow">New trip</p>
+      <h1 className="mt-4 text-[44px] leading-[1] sm:text-[60px]">Start a <em>trip</em></h1>
+      <p className="mt-4 text-[17px] leading-relaxed text-muted">Four short steps, then invite your people.</p>
+      <Card className="mt-10"><CreateTripWizard action={createTripAction} /></Card>
+    </SplitShell>
   )
 }
