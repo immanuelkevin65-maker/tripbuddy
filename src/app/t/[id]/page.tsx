@@ -28,9 +28,9 @@ export default async function Overview({ params }: PageProps) {
   const confirmed = confirmedMembers(members).length
   const reconfirm = members.filter((m) => m.needs_reconfirmation).length
   const part = [
-    { name: 'Confirmed', value: confirmed, color: 'var(--accent)' }, { name: 'Needs to reconfirm', value: reconfirm, color: '#c9973a' },
-    { name: 'Tentative', value: count((s) => s === 'tentative'), color: '#d8b56a' }, { name: 'No response', value: count((s) => ['invited', 'viewed', 'interested'].includes(s)) + d.invites, color: '#cfcabd' },
-    { name: 'Declined / withdrawn', value: count((s) => ['declined', 'withdrawn'].includes(s)), color: '#c98a7d' },
+    { name: 'Confirmed', value: confirmed, color: 'var(--accent)' }, { name: 'Needs to reconfirm', value: reconfirm, color: '#e6b866' },
+    { name: 'Tentative', value: count((s) => s === 'tentative'), color: '#a88a55' }, { name: 'No response', value: count((s) => ['invited', 'viewed', 'interested'].includes(s)) + d.invites, color: '#3a3f49' },
+    { name: 'Declined / withdrawn', value: count((s) => ['declined', 'withdrawn'].includes(s)), color: '#c97a6c' },
   ]
   const now = tripNow(trip), today = todayStr(now), clock = clockStr(now)
   const day = days.find((x: any) => x.date === today) ?? days.find((x: any) => x.date && x.date > today) ?? days[0]
@@ -64,7 +64,7 @@ export default async function Overview({ params }: PageProps) {
           <CardTitle hint="Based on this trip’s current data. Suggestions only — nothing changes until someone acts."><span className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-accent" aria-hidden />Trip Buddy suggests</span></CardTitle>
           <ul className="space-y-2">
             {recs.slice(0, 5).map((r) => (
-              <li key={r.text} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-sm"><span>{r.text}</span><LinkButton href={r.href} size="sm" variant="soft">{r.cta}<ArrowRight className="h-3.5 w-3.5" /></LinkButton></li>
+              <li key={r.text} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-raised px-4 py-3 text-sm"><span>{r.text}</span><LinkButton href={r.href} size="sm" variant="soft">{r.cta}<ArrowRight className="h-3.5 w-3.5" /></LinkButton></li>
             ))}
           </ul>
         </Card>

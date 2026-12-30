@@ -55,7 +55,7 @@ export default async function Ready({ params }: PageProps) {
                       <li key={i.id} className="group flex items-center gap-1">
                         <form action={toggleItemAction} className="flex-1"><input type="hidden" name="tripId" value={id} /><input type="hidden" name="id" value={i.id} />
                           <button disabled={!open} aria-pressed={i.done} className="flex w-full items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left text-sm hover:bg-wash">
-                            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${i.done ? 'border-good bg-good text-white' : 'border-line bg-white'}`}>{i.done && <Check className="h-3.5 w-3.5" />}</span>
+                            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${i.done ? 'border-good bg-good text-on-accent' : 'border-line bg-raised'}`}>{i.done && <Check className="h-3.5 w-3.5" />}</span>
                             <span className={i.done ? 'text-muted line-through' : ''}>{i.label}</span></button></form>
                         {open && <form action={removeItemAction}><input type="hidden" name="tripId" value={id} /><input type="hidden" name="id" value={i.id} /><button aria-label={`Remove ${i.label}`} className="rounded p-1 text-line hover:text-bad sm:opacity-0 sm:group-hover:opacity-100"><X className="h-3.5 w-3.5" /></button></form>}
                       </li>

@@ -70,7 +70,7 @@ export default async function Budget({ params }: PageProps) {
                       <td className="text-muted">{name(i.responsible_member_id)?.full_name.split(' ')[0] ?? '—'}</td>
                       {isOrganiser && !closed && <td className="text-right">
                         <details className="relative inline-block text-left"><summary className={buttonClass({ variant: 'ghost', size: 'sm' })}>Edit</summary>
-                          <div className="absolute right-0 z-20 mt-1 w-72 rounded-2xl border border-line bg-white p-4 shadow-xl">
+                          <div className="absolute right-0 z-20 mt-1 w-72 rounded-2xl border border-line bg-raised p-4 shadow-xl">
                             <form action={updateBudgetItemAction} className="space-y-2">
                               <input type="hidden" name="tripId" value={id} /><input type="hidden" name="id" value={i.id} />
                               <Field label="Description"><input className="input" name="description" defaultValue={i.description} /></Field>

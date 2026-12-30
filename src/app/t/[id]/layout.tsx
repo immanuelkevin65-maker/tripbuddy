@@ -26,7 +26,7 @@ export default async function TripLayout({ children, params }: { children: React
       <TopBar profile={profile}>
         <Link href={`${base}/notifications`} className="relative rounded-full p-2 hover:bg-wash" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
           <Bell className="h-5 w-5" />
-          {unread > 0 && <span className="num absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-bad px-1 text-[10px] font-semibold text-white">{unread}</span>}
+          {unread > 0 && <span className="num absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-bad px-1 text-[10px] font-semibold text-on-accent">{unread}</span>}
         </Link>
       </TopBar>
       {trip.is_sample && (

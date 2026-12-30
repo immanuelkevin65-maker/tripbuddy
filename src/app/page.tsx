@@ -47,13 +47,13 @@ export default async function Landing() {
               </Card>
             ))}
           </div>
-          <div className="mt-12 grid gap-6 rounded-[28px] bg-accent-deep p-8 text-white sm:grid-cols-[1.2fr_1fr] sm:p-12">
+          <div className="mt-12 grid gap-6 rounded-[28px] bg-accent-deep p-8 text-on-accent sm:grid-cols-[1.2fr_1fr] sm:p-12">
             <div>
               <h2 className="text-3xl">An assistant that knows the difference between suggested and done.</h2>
-              <p className="mt-3 text-white/75">Trip Buddy answers from your trip’s actual data. It recommends, drafts and calculates — and anything that changes what the group has agreed to waits for the organiser’s approval, with a log of who approved what.</p>
+              <p className="mt-3 text-on-accent/75">Trip Buddy answers from your trip’s actual data. It recommends, drafts and calculates — and anything that changes what the group has agreed to waits for the organiser’s approval, with a log of who approved what.</p>
             </div>
-            <ul className="space-y-3 text-sm text-white/85">
-              {['“Who hasn’t paid the advance?”', '“Three of us don’t want the trek — what could replace it?”', '“What’s next, and how long is the drive?”', '“Who owes whom?”'].map((q) => <li key={q} className="rounded-2xl bg-white/10 px-4 py-3">{q}</li>)}
+            <ul className="space-y-3 text-sm text-on-accent/85">
+              {['“Who hasn’t paid the advance?”', '“Three of us don’t want the trek — what could replace it?”', '“What’s next, and how long is the drive?”', '“Who owes whom?”'].map((q) => <li key={q} className="rounded-2xl bg-raised/10 px-4 py-3">{q}</li>)}
             </ul>
           </div>
         </section>

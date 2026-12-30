@@ -35,7 +35,7 @@ export function TripNav({ base, isOrganiser, live }: { base: string; isOrganiser
           ))}
         </ul>
       </nav>
-      <nav aria-label="Trip sections" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+      <nav aria-label="Trip sections" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-raised/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         <ul className="mx-auto grid max-w-md grid-cols-5">
           {items.filter((i) => MOBILE.includes(i.href)).map((i) => (
             <li key={i.href}>
@@ -50,7 +50,7 @@ export function TripNav({ base, isOrganiser, live }: { base: string; isOrganiser
       {more && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="All trip sections">
           <button className="absolute inset-0 bg-ink/40" aria-label="Close menu" onClick={() => setMore(false)} />
-          <div className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-white p-5 pb-8 shadow-2xl">
+          <div className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-raised p-5 pb-8 shadow-2xl">
             <div className="mb-3 flex items-center justify-between"><span className="font-semibold">Everything in this trip</span><button onClick={() => setMore(false)} aria-label="Close"><X className="h-5 w-5" /></button></div>
             <ul className="grid grid-cols-3 gap-2">
               {items.map((i) => (

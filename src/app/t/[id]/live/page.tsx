@@ -49,13 +49,13 @@ export default async function Live({ params }: PageProps) {
       {!shown || acts.length === 0 ? <Empty title="No itinerary to show yet"><Link className="underline" href={`${base}/itinerary`}>Open the itinerary</Link></Empty> : (
         <>
           {cur && (
-            <Card className="border-accent/40 bg-accent text-white">
-              <div className="text-xs font-medium uppercase tracking-wider text-white/70">Happening now · day {shown.day_number}</div>
+            <Card className="border-accent/40 bg-accent text-on-accent">
+              <div className="text-xs font-medium uppercase tracking-wider text-on-accent/70">Happening now · day {shown.day_number}</div>
               <h2 className="mt-1 text-[26px] leading-tight">{cur.title}</h2>
-              <p className="mt-1 text-white/80">{fmtTime(cur.start_time)} – {fmtTime(cur.end_time)}{cur.location ? ` · ${cur.location}` : ''}</p>
-              <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/25"><div className="h-full rounded-full bg-white" style={{ width: `${Math.min(Math.max(pct, 3), 100)}%` }} /></div>
-              {cur.notes && <p className="mt-3 text-sm text-white/85">{cur.notes}</p>}
-              {cur.location && <a href={mapsLink(cur.location)} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-medium hover:bg-white/25"><MapPin className="h-4 w-4" />Open in Maps</a>}
+              <p className="mt-1 text-on-accent/80">{fmtTime(cur.start_time)} – {fmtTime(cur.end_time)}{cur.location ? ` · ${cur.location}` : ''}</p>
+              <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-on-accent/25"><div className="h-full rounded-full bg-on-accent" style={{ width: `${Math.min(Math.max(pct, 3), 100)}%` }} /></div>
+              {cur.notes && <p className="mt-3 text-sm text-on-accent/85">{cur.notes}</p>}
+              {cur.location && <a href={mapsLink(cur.location)} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-on-accent/15 px-4 py-2 text-sm font-medium hover:bg-on-accent/25"><MapPin className="h-4 w-4" />Open in Maps</a>}
             </Card>
           )}
           {next && (

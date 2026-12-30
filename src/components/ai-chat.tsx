@@ -41,7 +41,7 @@ export function AiChat({ tripId, initial, suggestions, ask, online }: { tripId: 
         )}
         {msgs.map((m, i) => (
           <div key={i} className={cn('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
-            <div className={cn('max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-[15px]', m.role === 'user' ? 'rounded-br-md bg-accent text-white' : 'rounded-bl-md bg-wash')}>
+            <div className={cn('max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-[15px]', m.role === 'user' ? 'rounded-br-md bg-accent text-on-accent' : 'rounded-bl-md bg-wash')}>
               {m.content}
               {m.role === 'assistant' && m.engine && <div className="mt-1.5 text-[11px] uppercase tracking-wide text-muted">{m.engine === 'claude' ? 'Claude' : 'Offline assistant'}</div>}
             </div>
@@ -53,7 +53,7 @@ export function AiChat({ tripId, initial, suggestions, ask, online }: { tripId: 
       <div className="mt-3 flex gap-2 overflow-x-auto pb-1">{suggestions.map((s) => <button key={s} type="button" disabled={busy} onClick={() => send(s)} className="chip shrink-0 text-[13px]">{s}</button>)}</div>
       <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); send(text) }}>
         <input className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Ask Trip Buddy…" aria-label="Message" maxLength={2000} />
-        <button disabled={busy || !text.trim()} aria-label="Send" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-accent text-white disabled:opacity-40"><ArrowUp className="h-5 w-5" /></button>
+        <button disabled={busy || !text.trim()} aria-label="Send" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-accent text-on-accent disabled:opacity-40"><ArrowUp className="h-5 w-5" /></button>
       </form>
     </div>
   )

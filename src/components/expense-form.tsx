@@ -36,7 +36,7 @@ export function ExpenseForm({ action, tripId, people, meId, isOrganiser, categor
       </div>
       <div role="radiogroup" aria-label="Expense type" className="grid grid-cols-2 gap-1 rounded-full bg-wash p-1 text-sm">
         {(['group', 'personal'] as const).map((k) => (
-          <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={cn('rounded-full py-2 font-medium transition', kind === k ? 'bg-white shadow-sm' : 'text-muted')}>{k === 'group' ? 'Group expense' : 'Personal (just me)'}</button>
+          <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={cn('rounded-full py-2 font-medium transition', kind === k ? 'bg-raised shadow-sm' : 'text-muted')}>{k === 'group' ? 'Group expense' : 'Personal (just me)'}</button>
         ))}
       </div>
       {compact && !more && <button type="button" className="text-sm text-accent underline" onClick={() => setMore(true)}>Split differently, add a receipt or change who paid</button>}

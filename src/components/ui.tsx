@@ -6,11 +6,11 @@ import { cn } from '@/lib/cn'
 const btn = {
   base: 'inline-flex items-center justify-center gap-2 rounded-full font-medium transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap',
   variant: {
-    primary: 'bg-accent text-white hover:bg-accent-deep shadow-sm',
+    primary: 'bg-accent text-on-accent hover:bg-accent-deep shadow-sm',
     soft: 'bg-accent-soft text-accent-deep hover:bg-accent/15',
-    outline: 'border border-line bg-white text-ink hover:border-accent/50',
+    outline: 'border border-line bg-raised text-ink hover:border-accent/50',
     ghost: 'text-ink/70 hover:bg-wash hover:text-ink',
-    danger: 'border border-bad/30 bg-white text-bad hover:bg-bad-soft',
+    danger: 'border border-bad/30 bg-raised text-bad hover:bg-bad-soft',
   },
   size: { sm: 'h-8 px-3 text-[13px]', md: 'h-10 px-4 text-sm', lg: 'h-12 px-6 text-[15px]' },
 }
@@ -47,7 +47,7 @@ export function Badge({ tone = 'muted', className, ...p }: ComponentProps<'span'
 }
 export function Avatar({ name, color, size = 32 }: { name: string; color?: string; size?: number }) {
   const initials = name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
-  return <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white" style={{ width: size, height: size, background: color || '#5b7a6a', fontSize: size * 0.38 }}>{initials}</span>
+  return <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-on-accent" style={{ width: size, height: size, background: color || '#5b7a6a', fontSize: size * 0.38 }}>{initials}</span>
 }
 export function Field({ label, hint, children, className }: { label: string; hint?: string; children: ReactNode; className?: string }) {
   return (
@@ -86,7 +86,7 @@ export function Bar({ label, pct, value, strong }: { label: string; pct: number;
 }
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-line bg-white/60 px-5 py-8 text-center">
+    <div className="rounded-2xl border border-dashed border-line bg-raised/60 px-5 py-8 text-center">
       <p className="font-medium">{title}</p>
       {children && <div className="mx-auto mt-1 max-w-md text-sm text-muted">{children}</div>}
     </div>

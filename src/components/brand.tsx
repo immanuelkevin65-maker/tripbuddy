@@ -26,7 +26,7 @@ export function TopBar({ profile, children }: { profile: Profile | null; childre
               <Avatar name={profile.full_name} color={profile.avatar_color} size={30} />
               <span className="hidden text-sm font-medium sm:inline">{profile.full_name.split(' ')[0]}</span>
             </summary>
-            <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-white p-2 text-sm shadow-xl">
+            <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-raised p-2 text-sm shadow-xl">
               <div className="px-3 py-2 text-muted">{profile.full_name}</div>
               <Link href="/trips" className="block rounded-lg px-3 py-2 hover:bg-wash">My trips</Link>
               <Link href="/settings" className="block rounded-lg px-3 py-2 hover:bg-wash">Profile &amp; settings</Link>
@@ -35,7 +35,7 @@ export function TopBar({ profile, children }: { profile: Profile | null; childre
             </div>
           </details>
         ) : (
-          <Link href="/login" className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-deep">Sign in</Link>
+          <Link href="/login" className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-deep">Sign in</Link>
         )}
       </div>
     </header>

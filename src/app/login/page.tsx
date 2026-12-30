@@ -42,7 +42,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         {people.map((p) => (
           <form key={p.id} action={demoSignInAction}>
             <input type="hidden" name="userId" value={p.id} /><input type="hidden" name="next" value={safeNext} />
-            <button className="flex w-full items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 text-left transition hover:border-accent/60 hover:shadow-sm">
+            <button className="flex w-full items-center gap-3 rounded-2xl border border-line bg-raised px-4 py-3 text-left transition hover:border-accent/60 hover:shadow-sm">
               <Avatar name={p.full_name} color={p.avatar_color} size={38} />
               <span className="flex-1 font-medium">{p.full_name}</span>
               {p.role?.includes('organiser') ? <Badge tone="accent">Organiser</Badge> : p.role ? <Badge>Member</Badge> : <Badge tone="info">New</Badge>}

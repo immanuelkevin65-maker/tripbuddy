@@ -29,7 +29,7 @@ export function Flash({ flash }: { flash: { type: 'ok' | 'err'; msg: string; at:
   if (!shown) return null
   return (
     <div role="status" aria-live="polite" className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-xl lg:bottom-6">
-      <div className={cn('flex items-start gap-3 rounded-2xl px-4 py-3 text-sm text-white shadow-xl', shown.type === 'err' ? 'bg-bad' : 'bg-ink')}>
+      <div className={cn('flex items-start gap-3 rounded-2xl px-4 py-3 text-sm text-on-accent shadow-xl', shown.type === 'err' ? 'bg-bad' : 'bg-ink')}>
         <span className="flex-1">{shown.msg}</span>
         <button onClick={() => setShown(null)} aria-label="Dismiss" className="opacity-70 hover:opacity-100"><X className="h-4 w-4" /></button>
       </div>

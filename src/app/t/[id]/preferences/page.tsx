@@ -61,7 +61,7 @@ export default async function Preferences({ params }: PageProps) {
             <ul className="list-disc space-y-1.5 pl-5 text-sm">{analysis.explanation.map((e) => <li key={e}>{e}</li>)}</ul>
             {analysis.conflicts.length > 0 && (
               <div className="mt-4 space-y-2">
-                {analysis.conflicts.map((c) => <div key={c.a + c.b} className="rounded-2xl bg-white px-4 py-3 text-sm"><span className="font-medium">{c.a} ({c.aPct}%) vs {c.b} ({c.bPct}%)</span><span className="text-muted"> — {c.note}</span></div>)}
+                {analysis.conflicts.map((c) => <div key={c.a + c.b} className="rounded-2xl bg-raised px-4 py-3 text-sm"><span className="font-medium">{c.a} ({c.aPct}%) vs {c.b} ({c.bPct}%)</span><span className="text-muted"> — {c.note}</span></div>)}
               </div>
             )}
           </Card>

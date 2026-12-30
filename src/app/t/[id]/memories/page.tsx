@@ -76,7 +76,7 @@ export default async function Memories({ params, searchParams }: PageProps) {
                         <a href={`${src}?download`} aria-label={`Download ${f.filename}`} className="rounded-full p-1.5 text-muted hover:bg-wash hover:text-ink"><Download className="h-4 w-4" /></a>
                         {(mine || isOrganiser) && !trip.closed_at && (
                           <details className="relative ml-auto"><summary className={buttonClass({ variant: 'ghost', size: 'sm' }, 'h-7 px-2')}>Edit</summary>
-                            <div className="absolute bottom-9 right-0 z-10 w-60 rounded-2xl border border-line bg-white p-3 shadow-xl">
+                            <div className="absolute bottom-9 right-0 z-10 w-60 rounded-2xl border border-line bg-raised p-3 shadow-xl">
                               <form action={captionAction} className="flex gap-1.5"><input type="hidden" name="tripId" value={id} /><input type="hidden" name="id" value={f.id} /><input className="input h-8 text-[13px]" name="caption" defaultValue={f.caption ?? ''} placeholder="Caption" aria-label="Caption" /><Submit size="sm">Save</Submit></form>
                               <form action={removeMediaAction} className="mt-2"><input type="hidden" name="tripId" value={id} /><input type="hidden" name="id" value={f.id} /><Submit size="sm" variant="danger" confirm="Remove this from the trip library?">Remove</Submit></form>
                             </div></details>

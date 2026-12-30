@@ -32,7 +32,7 @@ function Heatmap({ options, scores }: { options: any[]; scores: any[] }) {
               {Array.from({ length: len }, (_, i) => {
                 const date = `${m}-${String(i + 1).padStart(2, '0')}`, s = dayScore.get(date)
                 return <span key={date} title={s != null ? `${fmtDate(date)}: ${s}% of the group can make it` : undefined}
-                  className={cn('num flex h-8 w-8 items-center justify-center rounded-lg text-xs', s != null ? 'font-semibold text-white' : 'text-ink/50')}
+                  className={cn('num flex h-8 w-8 items-center justify-center rounded-lg text-xs', s != null ? 'font-semibold text-on-accent' : 'text-ink/50')}
                   style={s != null ? { background: 'var(--accent)', opacity: 0.25 + (s / 100) * 0.75 } : undefined}>{i + 1}</span>
               })}
             </div>
@@ -120,12 +120,12 @@ export default async function Decide({ params }: PageProps) {
           <CardTitle hint={r.method}>Trip Buddy’s destination report</CardTitle>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {awards.map(([Icon, label, s]) => s && (
-              <div key={label} className="rounded-2xl bg-white p-4"><Icon className="h-5 w-5 text-accent" aria-hidden /><div className="mt-2 text-xs uppercase tracking-wide text-muted">{label}</div><div className="font-display text-xl">{s.name}</div></div>
+              <div key={label} className="rounded-2xl bg-raised p-4"><Icon className="h-5 w-5 text-accent" aria-hidden /><div className="mt-2 text-xs uppercase tracking-wide text-muted">{label}</div><div className="font-display text-xl">{s.name}</div></div>
             ))}
           </div>
           <div className="mt-4 space-y-3">
             {r.scores.map((s, i) => (
-              <details key={s.id} className="rounded-2xl bg-white p-4" open={i === 0}>
+              <details key={s.id} className="rounded-2xl bg-raised p-4" open={i === 0}>
                 <summary className="flex items-center gap-3"><span className="num flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent-deep">{s.total}</span><span className="font-medium">{s.name}</span><span className="ml-auto text-xs text-muted">Why?</span></summary>
                 <div className="mt-4 grid gap-5 sm:grid-cols-2">
                   <div className="space-y-2 text-sm">{([['Member rankings', s.parts.votes], ['Interest match', s.parts.interests], ['Budget fit', s.parts.budget], ['Travel convenience', s.parts.convenience]] as const).map(([k, v]) => (
